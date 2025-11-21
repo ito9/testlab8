@@ -1,0 +1,24 @@
+name: Python CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test-code:
+    runs-on: ubuntu-latest
+    
+    steps:
+    # Step 1: Check out the repository code
+    - uses: actions/checkout@v4
+
+    # Step 2: Install Python on the runner
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+    
+    # Step 3: Run the test
+    - name: Run Unit Tests
+      # If using unittest:
+      run: python -m unittest UnitTest.py
